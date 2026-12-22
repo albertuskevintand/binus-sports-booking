@@ -8,7 +8,7 @@
 | --- | --- |
 | Proyek | Tugas AOL Program Design Method, BINUS University |
 | Tim | Albertus Kevin Tandiono (3002738682), Kevin Caesario Budiman (3002819143), Rifqi Setya Perdana (3002785382) |
-| Sumber | Desain Figma teman (file "Untitled"), IPO chart (`docs/IPO_chart.drawio`), pseudocode (`docs/pseudocode.txt`) |
+| Sumber | Desain Figma teman (file "Untitled"), IPO chart, pseudocode |
 | Stack | Next.js (App Router, TypeScript, Tailwind CSS) + Supabase (PostgreSQL + Auth), deploy ke Vercel |
 | Versi | 1.0, 22 Desember 2026 |
 

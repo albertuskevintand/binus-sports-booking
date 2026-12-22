@@ -2,8 +2,8 @@
 
 Aplikasi web untuk booking fasilitas olahraga di **BINUS @Malang Multifunction Sports Hall**
 (Basketball, Volleyball, Futsal, Badminton Court). Dibuat untuk tugas AOL *Program Design Method*,
-mengikuti desain Figma (`assets/design/`), IPO chart (`docs/IPO_chart.drawio`), dan pseudocode
-(`docs/pseudocode.txt`). Spesifikasi lengkap ada di `PRD.md`.
+mengikuti desain Figma (`assets/design/`), IPO chart, dan pseudocode tugas.
+Spesifikasi lengkap ada di `PRD.md`.
 
 **Teknologi:** Next.js 16 (App Router, TypeScript, Tailwind CSS 4) + Supabase (PostgreSQL + Auth),
 di-deploy ke Vercel.
@@ -252,7 +252,7 @@ src/
 ├─ components/               Navbar, modal, notifikasi (toast), dll.
 ├─ lib/                      Helper: Supabase, waktu WIB, format, laporan
 └─ proxy.ts                  Memperbarui sesi login di setiap request
-docs/                        Pseudocode, IPO chart, skema database
+docs/                        Skema database (supabase-schema.sql)
 public/                      Gambar yang dipakai web
 AGENTS.md                    Dibuat otomatis oleh Next.js untuk asisten AI (biarkan saja)
 ```

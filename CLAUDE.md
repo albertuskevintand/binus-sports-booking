@@ -6,8 +6,7 @@
   mencocokkan layout, ukuran huruf, dan jarak.
 - Asset yang dipakai di web ada di `assets/images/` dan `assets/facilities/`. Salin ke
   `public/images/` dan `public/facilities/`. `assets/extra/` hanya cadangan (tidak wajib dipakai).
-- Konteks tugas: `docs/pseudocode.txt` (alur yang harus diikuti), `docs/IPO_chart.drawio`,
-  dan skema database yang sudah diuji `docs/supabase-schema.sql`.
+- Skema database yang sudah diuji ada di `docs/supabase-schema.sql`.
 - Bahasa: label tampilan bahasa Inggris seperti Figma; pesan error/sukses dan status
   (Aktif/Selesai/Dibatalkan, Tersedia/Terisi/Tidak Tersedia) bahasa Indonesia sesuai pseudocode.
   Komentar kode dan README dalam bahasa Indonesia.

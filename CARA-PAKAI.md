@@ -18,4 +18,4 @@ Isi folder:
 - `PRD.md` – spesifikasi lengkap aplikasi
 - `CLAUDE.md` – instruksi singkat yang otomatis dibaca Claude Code
 - `assets/` – gambar dari Figma (logo, foto, gambar bola) + screenshot desain di `assets/design/`
-- `docs/` – pseudocode, IPO chart, dan skema database Supabase
+- `docs/` – skema database Supabase (`supabase-schema.sql`)
