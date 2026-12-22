@@ -1,0 +1,321 @@
+@import "tailwindcss";
+
+/* Font Montserrat dari next/font (lihat layout.tsx) */
+@theme inline {
+  --font-sans: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Warna status (PRD bagian 5) */
+@theme {
+  --color-aktif: #7ed48f;
+  --color-selesai: #7fb2e5;
+  --color-batal: #c8c8c8;
+  --color-tersedia: #7ed48f;
+  --color-terisi: #f28b82;
+  --color-tidak-tersedia: #9aa0a6;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  background-color: #000;
+}
+
+body {
+  min-height: 100dvh;
+  color: #fff;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Latar hitam dengan 3 cahaya biru buram, posisinya tetap saat scroll */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 34% 52% at 0% 46%, rgba(16, 116, 168, 0.55) 0%, transparent 72%),
+    radial-gradient(ellipse 38% 32% at 86% 0%, rgba(150, 196, 218, 0.55) 0%, transparent 72%),
+    radial-gradient(ellipse 46% 48% at 100% 100%, rgba(14, 92, 160, 0.6) 0%, transparent 72%);
+}
+
+/* Lapisan gradasi biru gelap di atas foto Home & Login */
+.hero-overlay {
+  background:
+    radial-gradient(ellipse 45% 55% at 0% 32%, rgba(16, 116, 168, 0.55) 0%, transparent 72%),
+    radial-gradient(ellipse 50% 45% at 100% 100%, rgba(14, 92, 160, 0.55) 0%, transparent 75%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.62) 0%, rgba(0, 10, 24, 0.42) 48%, rgba(6, 52, 104, 0.58) 100%);
+}
+
+::selection {
+  background: rgba(127, 178, 229, 0.45);
+}
+
+@layer components {
+  /* Kartu kaca: border putih tipis, latar hitam transparan + blur */
+  .glass {
+    border: 1px solid rgba(255, 255, 255, 0.75);
+    background-color: rgba(0, 0, 0, 0.45);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+  }
+
+  .glass-soft {
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    background-color: rgba(255, 255, 255, 0.04);
+  }
+
+  /* Input transparan dengan border putih */
+  .field {
+    width: 100%;
+    min-width: 0;
+    height: 30px;
+    padding: 0 12px;
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    border-radius: 8px;
+    background-color: transparent;
+    color: #fff;
+    font-size: 14px;
+    transition:
+      border-color 0.15s,
+      box-shadow 0.15s;
+  }
+  .field::placeholder {
+    color: rgba(255, 255, 255, 0.45);
+  }
+  .field:focus {
+    outline: none;
+    border-color: #a8dcff;
+    box-shadow: 0 0 0 3px rgba(127, 178, 229, 0.3);
+  }
+  .field[readonly] {
+    border-color: rgba(255, 255, 255, 0.45);
+    background-color: rgba(255, 255, 255, 0.06);
+    color: rgba(255, 255, 255, 0.8);
+    cursor: default;
+  }
+  .field[aria-invalid="true"] {
+    border-color: #f28b82;
+  }
+  select.field {
+    appearance: none;
+    padding-right: 34px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-position: right 10px center;
+    background-repeat: no-repeat;
+    background-size: 14px;
+    cursor: pointer;
+  }
+  .field option {
+    background-color: #0d1b2a;
+    color: #fff;
+  }
+  .field option:disabled {
+    color: #6f7b88;
+  }
+  input[type="date"].field,
+  input[type="month"].field {
+    cursor: text;
+  }
+
+  /* Tombol pill transparan; saat hover latar putih + teks hitam */
+  .btn-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    border-radius: 9999px;
+    background-color: transparent;
+    color: #fff;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+      background-color 0.2s,
+      color 0.2s,
+      opacity 0.2s;
+  }
+  .btn-pill:hover:not(:disabled),
+  .btn-pill:focus-visible {
+    background-color: #fff;
+    color: #000;
+  }
+  .btn-pill:focus-visible {
+    outline: 2px solid #a8dcff;
+    outline-offset: 2px;
+  }
+  .btn-pill:disabled,
+  .btn-pill[aria-disabled="true"] {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  /* Pesan error/sukses di dalam form */
+  .alert {
+    border-radius: 12px;
+    padding: 10px 14px;
+    font-size: 14px;
+    line-height: 1.45;
+  }
+  .alert-error {
+    border: 1px solid rgba(242, 139, 130, 0.7);
+    background-color: rgba(242, 139, 130, 0.12);
+    color: #ffd2cd;
+  }
+  .alert-success {
+    border: 1px solid rgba(126, 212, 143, 0.7);
+    background-color: rgba(126, 212, 143, 0.12);
+    color: #d4f5da;
+  }
+  .alert-info {
+    border: 1px solid rgba(127, 178, 229, 0.7);
+    background-color: rgba(127, 178, 229, 0.12);
+    color: #d6e8fa;
+  }
+
+  /* Tabel di panel admin & laporan */
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+  .data-table th {
+    padding: 10px 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.45);
+    text-align: left;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .data-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    vertical-align: top;
+  }
+}
+
+/* Kartu fasilitas: saat salah satu di-hover, kartunya membesar dan namanya
+   extra bold, sedangkan nama kartu lain menjadi tipis (desain 03b). */
+.facility-card {
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease;
+}
+.facility-name {
+  font-weight: 700;
+  transition: font-weight 0.2s ease;
+}
+.facility-grid:has(.facility-card:hover) .facility-name {
+  font-weight: 300;
+}
+.facility-grid .facility-card:hover,
+.facility-grid .facility-card:focus-visible {
+  transform: scale(1.04);
+  border-color: #fff;
+}
+.facility-grid:has(.facility-card:hover) .facility-card:hover .facility-name,
+.facility-grid .facility-card:focus-visible .facility-name {
+  font-weight: 800;
+}
+
+/* Modal memakai elemen <dialog>; latar halaman di-blur gelap */
+dialog.modal {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  overflow-y: auto;
+}
+dialog.modal[open] {
+  animation: modal-in 0.18s ease-out;
+}
+dialog.modal::backdrop {
+  background-color: rgba(0, 0, 0, 0.55);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+html:has(dialog.modal[open]) {
+  overflow: hidden;
+}
+
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.toast-in {
+  animation: toast-in 0.2s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Saat dicetak (Cetak / PDF): latar putih, navbar & tombol disembunyikan */
+@media print {
+  @page {
+    margin: 14mm;
+  }
+  html,
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+  body::before {
+    display: none;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-area,
+  .print-area * {
+    color: #000 !important;
+    background: transparent !important;
+    border-color: #999 !important;
+    box-shadow: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    text-shadow: none !important;
+  }
+  .print-area {
+    padding-top: 0 !important;
+  }
+  .data-table th,
+  .data-table td {
+    border-bottom: 1px solid #999 !important;
+  }
+  .print-break-avoid {
+    break-inside: avoid;
+  }
+}
